@@ -1,0 +1,12 @@
+# Installed on top of Kaggle's image (which already has torch with CUDA). Same versions as tested locally.
+transformers==5.27.1
+accelerate==1.16.0
+peft==0.22.0
+datasets==5.2.0
+jiwer==4.0.0
+rapidfuzz==4.0.1
+indic-numtowords==1.1.0
+soundfile==0.14.0
+bitsandbytes==0.51.0
+ctranslate2==4.9.5
+faster-whisper==1.2.1

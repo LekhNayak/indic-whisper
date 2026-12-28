@@ -1,0 +1,16 @@
+# For this PC: CPU only, no bitsandbytes (needs an NVIDIA GPU).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu
+transformers==5.27.1
+accelerate==1.16.0
+peft==0.22.0
+datasets==5.2.0
+jiwer==4.0.0
+rapidfuzz==4.0.1
+indic-numtowords==1.1.0
+soundfile==0.14.0
+scipy==1.18.1
+ctranslate2==4.9.5
+faster-whisper==1.2.1
+gradio==6.34.0
+pytest

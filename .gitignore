@@ -1,0 +1,19 @@
+# secrets
+.env
+
+# environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# datasets, models and run archives: too large for git, or raw dataset audio
+data/
+models/
+*.zip
+
+# per-clip transcripts (dataset text and commercial API answers)
+results/api/*.csv
+results/api/*.jsonl
+
+# private notes
+results/whisper_study_guide.txt
