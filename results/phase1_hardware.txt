@@ -1,0 +1,14 @@
+Date: 2026-12-26 18:27
+OS: Microsoft Windows 11 Home Single Language 10.0.26300 64-bit
+Machine: LENOVO 82H8
+CPU: 11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz | 4 cores | 8 threads
+RAM: 15.8 GB total | 1.07 GB free
+Virtual memory: 41.8 GB limit | 1.17 GB free
+GPU: Intel(R) Iris(R) Xe Graphics | driver 31.0.101.5522
+nvidia-smi: not found
+Disk D: 134.7 GB free of 293.6 GB
+Disk C: 66.5 GB free of 463.9 GB
+Pythons:
+ -V:3.13 *        Python 3.13 (64-bit)
+ -V:3.11          Python 3.11 (64-bit)
+ -V:Astral/CPython3.12.16 CPython 3.12.16 (64-bit)

@@ -1,0 +1,15 @@
+Joining short clips (train.py --join), tiny model on this PC. Checks that it runs, stops and resumes; the scores mean nothing.
+
+--- run stopped early on purpose
+73 training clips in 63 windows, 3 validation clips, 8 steps, 1 process(es)
+Time limit reached: saving and stopping cleanly.
+  "steps_done": 5,
+--- resumed run
+73 training clips in 63 windows, 3 validation clips, 8 steps, 1 process(es)
+  "steps_done": 8,
+resumed from checkpoint-5 | finished at step 8 of 8
+
+--- two processes, joined clips, batch 2 with accumulation 2 (the Turbo notebook's set-up, tiny model)
+73 training clips in 63 windows, 3 validation clips, 6 steps, 2 process(es)
+  "steps_done": 6,
+Loss about 2.0, the same as in the one-process run, so it is not doubled or halved.

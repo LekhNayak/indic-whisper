@@ -1,0 +1,38 @@
+Copied from the output of 4_turbo_training on Kaggle, pasted by the user on 2026-12-28 because results_4_turbo-round1.zip was not downloaded.
+Only the final part of the output. Learning rate, short tests and full log are not in it.
+
+{'eval_loss': '0.1131', 'eval_wer_hi': '18.49', 'eval_cer_hi': '6.759', 'eval_wer_mr': '23.06', 'eval_cer_mr': '6.718', 'eval_wer_gu': '19.83', 'eval_cer_gu': '5.716', 'eval_wer_avg': '20.46', 'eval_runtime': '386.9', 'eval_samples_per_second': '1.551', 'eval_steps_per_second': '0.098', 'epoch': '1.792'}
+{'train_runtime': '3.11e+04', 'train_samples_per_second': '2.032', 'train_steps_per_second': '0.127', 'train_loss': '0.1741', 'epoch': '1.792'}
+{
+  "steps_done": 3950,
+  "seconds_per_step": 6.493,
+  "peak_gpu_memory_gb": 12.34,
+  "best": {
+    "step": 3950,
+    "loss": 0.11309991031885147,
+    "wer_hi": 18.493723849372383,
+    "cer_hi": 6.758860153256705,
+    "wer_mr": 23.055360896986684,
+    "cer_mr": 6.71836087842427,
+    "wer_gu": 19.834384858044164,
+    "cer_gu": 5.71577613831135,
+    "wer_avg": 20.461156534801077,
+    "runtime": 386.8849,
+    "samples_per_second": 1.551,
+    "steps_per_second": 0.098,
+    "epoch": 1.7921960072595282
+  }
+}
+
+loss	wer_hi	cer_hi	wer_mr	cer_mr	wer_gu	cer_gu	wer_avg	runtime	samples_per_second	steps_per_second	epoch	step
+0	0.57	36.54	15.67	85.53	33.45	71.18	37.42	64.42	557.75	1.08	0.07	0.00	0
+1	0.29	35.12	13.58	57.18	17.89	44.83	15.08	45.71	384.14	1.56	0.10	0.18	395
+2	0.22	31.35	11.94	43.41	13.21	36.24	12.46	37.00	436.81	1.37	0.09	0.36	790
+3	0.20	28.48	11.01	37.53	11.98	32.93	10.42	32.98	414.67	1.45	0.09	0.54	1185
+4	0.17	25.55	9.49	33.25	10.18	28.79	9.00	29.20	394.02	1.52	0.10	0.72	1580
+5	0.16	23.40	8.42	32.80	9.63	25.35	7.71	27.18	395.23	1.52	0.10	0.90	1975
+6	0.15	22.90	8.24	28.87	8.60	24.57	7.57	25.45	401.00	1.50	0.10	1.08	2370
+7	0.13	20.92	7.58	27.37	8.32	23.97	7.31	24.09	392.23	1.53	0.10	1.25	2765
+8	0.13	21.09	7.69	25.89	7.46	21.14	6.48	22.71	388.27	1.54	0.10	1.43	3160
+9	0.12	18.80	6.90	23.86	6.90	20.54	5.92	21.07	386.05	1.55	0.10	1.61	3555
+10	0.11	18.49	6.76	23.06	6.72	19.83	5.72	20.46	386.88	1.55	0.10	1.79	3950

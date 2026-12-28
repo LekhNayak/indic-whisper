@@ -1,0 +1,3 @@
+hi clips 60 | tokens per char 1.07 | tokens per second 11.9 | median tokens 127 | over 448: 0 (0%) | mean sec 11.8
+mr clips 60 | tokens per char 1.14 | tokens per second 11.6 | median tokens 143 | over 448: 0 (0%) | mean sec 14.3
+gu clips 60 | tokens per char 2.56 | tokens per second 30.6 | median tokens 294 | over 448: 9 (15%) | mean sec 10.6

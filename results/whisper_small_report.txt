@@ -1,0 +1,199 @@
+﻿FINE-TUNING WHISPER SMALL FOR HINDI, MARATHI AND GUJARATI
+Data, training and results
+
+1. SUMMARY
+
+I took OpenAI's Whisper Small, a speech-to-text model, and trained it further
+on 120 hours of Hindi, Marathi and Gujarati speech. I then tested it on 3,333
+recordings it had never heard.
+
+  - Average word error rate:       93.5%  ->  23.6%
+  - Average character error rate:  58.5%  ->  8.0%
+  - On all six tests, my fine-tuned Small makes fewer errors than the original
+    Whisper Medium and Whisper Turbo, which are more than 3 times bigger.
+
+
+2. TERMS USED
+
+WER (Word Error Rate)
+  How many word mistakes the model makes for every 100 words actually spoken.
+  A mistake is a wrong word, a missing word or an extra word. Lower is better.
+
+CER (Character Error Rate)
+  The same idea, counted in single letters and vowel signs instead of words.
+  It shows how close the wrong words were. Lower is better.
+
+  Example
+    Spoken:         मेरा नाम राहुल है
+    Model wrote:    मेरा नाम राहल है
+    One word of 4 is wrong, so WER is 25%.
+    Only one vowel sign of 17 characters is missing, so CER is about 6%.
+
+  WER can be above 100%. This happens when the model also writes extra words
+  that nobody said, so there are more mistakes than spoken words.
+
+Original model     The model as OpenAI released it, before my training.
+Fine-tuned model   The same model after I trained it further on the data below.
+Weights            The numbers inside a model that change as it learns. More
+                   weights mean a bigger model that needs more memory.
+Epoch              One full pass over all the training data.
+Read aloud         People reading written sentences.
+Natural speech     Mostly people talking freely or having a conversation.
+
+
+3. THE DATA
+
+Where I started
+  Both training datasets are published by AI4Bharat. I used only a part of
+  them. The full sizes below are the publisher's own figures.
+
+  IndicVoices   23,700 hours in 22 Indian languages (11,200 hours have text)
+  Kathbath       1,684 hours in 12 Indian languages
+
+What I trained on: 120 hours
+
+  Language     Kathbath   IndicVoices      Total       Clips
+  ----------------------------------------------------------
+  Hindi            20 h          20 h       40 h      22,976
+  Marathi          20 h          20 h       40 h      20,169
+  Gujarati         20 h          20 h       40 h      22,590
+  ----------------------------------------------------------
+  TOTAL            60 h          60 h      120 h      65,735
+
+  Each language got the same number of hours, so none was favoured.
+
+How the recordings were made
+  Kathbath      Paid speakers read sentences aloud on their phones, and other
+                people checked the recordings.
+  IndicVoices   People used a phone app to answer questions, hold conversations
+                and read sentences. Of the 60 hours I used, about 42 are
+                free speech, 11 are conversations and 7 are read aloud.
+
+How I chose the clips
+  - I removed clips that were shorter than 1 second, silent or without text,
+    clips whose text did not fit the audio, and clips with more text than
+    Whisper can write in one go.
+  - I limited how much any one speaker could add, to get many voices.
+  - I kept the test speakers and test sentences out of the training data.
+
+What I tested on: 3,333 clips, about 10 hours
+
+  FLEURS (Google)   2,433 clips   Read aloud. I never trained on this dataset.
+  IndicVoices         900 clips   Mostly natural speech, from speakers who are
+                                  not in the training data.
+
+  FLEURS does not say who is speaking, so for FLEURS I could only check that
+  the sentences were not in the training data.
+
+
+4. THE TRAINING
+
+  - The whole model was trained, not just a part of it.
+  - The model trained for 3.2 epochs: it went through the 120 hours about 3.2
+    times.
+  - This took 3.8 hours on Kaggle's free GPUs (two NVIDIA T4).
+  - A separate set of 600 clips was used to choose the best version of the
+    model. The test clips were not used for this.
+
+
+5. RESULTS: WHISPER SMALL BEFORE AND AFTER
+
+Word Error Rate (lower is better)
+
+  Language  Speech          Before    After   Fewer errors
+  --------------------------------------------------------
+  Hindi     read aloud       57.0%    19.3%            66%
+  Hindi     natural          74.3%    20.2%            73%
+  Marathi   read aloud      105.8%    27.1%            74%
+  Marathi   natural         110.3%    24.7%            78%
+  Gujarati  read aloud      106.9%    25.6%            76%
+  Gujarati  natural         106.7%    24.8%            77%
+  --------------------------------------------------------
+  AVERAGE                    93.5%    23.6%            75%
+
+Character Error Rate (lower is better)
+
+  Language  Speech          Before    After   Fewer errors
+  --------------------------------------------------------
+  Hindi     read aloud       24.8%     7.0%            72%
+  Hindi     natural          44.5%     8.4%            81%
+  Marathi   read aloud       42.8%     7.6%            82%
+  Marathi   natural          58.3%     8.9%            85%
+  Gujarati  read aloud       90.3%     7.2%            92%
+  Gujarati  natural          90.3%     9.0%            90%
+  --------------------------------------------------------
+  AVERAGE                    58.5%     8.0%            86%
+
+What this means
+  - Before: the original Small got more than half of the Hindi words wrong, and
+    its Marathi and Gujarati were not usable. It wrote 1,215 of the 1,300
+    Gujarati clips mostly in Hindi letters, so its Gujarati CER is about 90%.
+  - After: it makes about 20 word mistakes per 100 words in Hindi, and about 25
+    to 27 in Marathi and Gujarati.
+  - CER is now 7% to 9%. Many of the remaining wrong words are therefore nearly
+    right, often with just one vowel sign wrong.
+
+
+6. COMPARISON WITH THE BIGGER ORIGINAL MODELS
+
+All models were tested on the same 3,333 clips with the same scoring rules.
+
+Size
+
+                               Small      Medium       Turbo    MY SMALL
+                            original    original    original  fine-tuned
+  ----------------------------------------------------------------------
+  Weights (millions)             242         764         809         242
+  Size (32-bit)              0.97 GB     3.06 GB     3.24 GB     0.97 GB
+
+Word Error Rate (lower is better)
+
+                               Small      Medium       Turbo    MY SMALL
+                            original    original    original  fine-tuned
+  ----------------------------------------------------------------------
+  Hindi     read aloud         57.0%       39.4%       30.1%       19.3%
+  Hindi     natural            74.3%       53.9%       34.8%       20.2%
+  Marathi   read aloud        105.8%       94.6%       78.5%       27.1%
+  Marathi   natural           110.3%       94.0%       85.9%       24.7%
+  Gujarati  read aloud        106.9%      107.8%       71.1%       25.6%
+  Gujarati  natural           106.7%      104.9%       81.1%       24.8%
+  ----------------------------------------------------------------------
+  AVERAGE                      93.5%       82.4%       63.6%       23.6%
+
+Character Error Rate (lower is better)
+
+                               Small      Medium       Turbo    MY SMALL
+                            original    original    original  fine-tuned
+  ----------------------------------------------------------------------
+  Hindi     read aloud         24.8%       15.1%       10.9%        7.0%
+  Hindi     natural            44.5%       30.2%       16.8%        8.4%
+  Marathi   read aloud         42.8%       44.9%       22.8%        7.6%
+  Marathi   natural            58.3%       51.0%       37.3%        8.9%
+  Gujarati  read aloud         90.3%       89.7%       36.6%        7.2%
+  Gujarati  natural            90.3%       90.5%       50.3%        9.0%
+  ----------------------------------------------------------------------
+  AVERAGE                      58.5%       53.6%       29.1%        8.0%
+
+What this means
+  - My fine-tuned Small has the lowest error in every row of both tables.
+  - Compared with the original Turbo, the best of the three original models, it
+    makes 63% fewer word errors on average with less than a third of the weights.
+  - The closest result is Hindi read aloud: 19.3% for my model against 30.1%
+    for Turbo.
+  - Medium and Turbo were not fine-tuned here. The comparison shows how much
+    training on the right data helps. It does not mean that Small would beat a
+    Turbo trained on the same data.
+
+
+7. KNOWN LIMITS
+
+  - The model can write a few words that nobody said when there is only silence
+    or background noise.
+  - Very short or unclear recordings can still come out wrong.
+  - It writes no punctuation, because the training text had very little.
+
+
+SOURCES
+  IndicVoices   https://huggingface.co/datasets/ai4bharat/IndicVoices
+  Kathbath      https://huggingface.co/datasets/ai4bharat/Kathbath
+  FLEURS        https://huggingface.co/datasets/google/fleurs

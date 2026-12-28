@@ -1,0 +1,29 @@
+sarvam_verbatim: 900 clips, 1.94 hours
+100 clips done
+200 clips done
+300 clips done
+400 clips done
+500 clips done
+600 clips done
+700 clips done
+800 clips done
+900 clips done
+test_indicvoices hi: 300 clips, WER 11.2, CER 4.3
+test_indicvoices mr: 300 clips, WER 12.3, CER 3.9
+test_indicvoices gu: 300 clips, WER 16.1, CER 5.2
+answered 900 of 900; problems: 0
+sarvam_transcribe: 999 clips, 3.35 hours
+400 clips done
+500 clips done
+600 clips done
+700 clips done
+800 clips done
+test_fleurs hi: 270 clips, WER 8.2, CER 2.9
+test_fleurs mr: 271 clips, WER 12.5, CER 3.0
+test_fleurs gu: 270 clips, WER 12.6, CER 3.0
+answered 811 of 999; problems: 1
+('credit', 'HTTP 402: {"error":{"code":"insufficient_quota_error","message":"No credits available.","request_id":"20261228_07ca66d0-df17-4048-b720-f5a9d67b5b78"}}\n')
+sarvam_transcribe: 334 clips, 1.07 hours
+test_fleurs hi: 270 clips, WER 8.2, CER 2.9
+answered 270 of 334; problems: 1
+('credit', 'HTTP 402: {"error":{"code":"insufficient_quota_error","message":"No credits available.","request_id":"20261228_19ec29dc-d88f-42ee-8305-9e5039a09307"}}\n')

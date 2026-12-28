@@ -1,0 +1,17 @@
+Turbo ran out of GPU memory on Kaggle (2026-12-27, step 3): 14.01 GiB in use, 298 MiB more needed, 14.56 GiB available.
+Cause: with --accum 2, the first half's gradients (3 GiB) stayed in memory as a second copy during the second half.
+Fix (scripts/train.py): gradient_as_bucket_view + sync_each_batch, so gradients live in the buffer the two GPUs share.
+
+Replay of the memory use with simulated tensors on this PC (not a real GPU run):
+[failed Kaggle run]
+turbo batch=4 tokens=376 accum=2 views=False params=807M fixed=6.02 -> peak 14.23 GiB | (step,half,forward,backward) [(0, 0, 9.35, 9.47), (0, 1, 12.35, 11.12), (1, 0, 11.22, 11.34), (1, 1, 14.23, 13.0)]
+[Small at its worst case; the pilot measured 9.29 GiB on Kaggle]
+small batch=16 tokens=448 accum=1 views=False params=241M fixed=1.80 -> peak 9.26 GiB | (step,half,forward,backward) [(0, 0, 7.16, 7.46), (1, 0, 8.95, 9.26)]
+[Turbo with the fix, worst case, also valid for a resumed run]
+turbo batch=4 tokens=448 accum=2 views=True params=807M fixed=6.02 -> peak 11.37 GiB | (step,half,forward,backward) [(0, 0, 11.37, 10.16), (0, 1, 11.37, 10.16), (1, 0, 11.37, 10.16), (1, 1, 11.37, 10.16)]
+
+Two real processes (gloo, CPU): number of separate gradient blocks after the first half of each step, and whether the weights match the old method
+old gradient memory blocks after first half, per step: [4, 4, 4, 4] | same weights as old: True
+view_only gradient memory blocks after first half, per step: [4, 4, 4, 4] | same weights as old: True
+view_keep gradient memory blocks after first half, per step: [4, 1, 1, 1] | same weights as old: True
+sync_each gradient memory blocks after first half, per step: [1, 1, 1, 1] | same weights as old: True

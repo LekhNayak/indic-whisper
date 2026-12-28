@@ -1,0 +1,21 @@
+Kaggle demo page (kaggle/interactive_test.py) in a real Chrome browser, with stand-in models that report which clip they received.
+
+OK  random clip                                             audio 20.88 | Hindi, 20.9 seconds | एक पूरी तरह से विक | after model heard 20.88s as hi
+    while working: buttons locked = True | result box: ''
+OK  another random clip                                     audio 14.94 | Hindi, 14.9 seconds | यहूदी और गैर-यहूदी | after model heard 14.94s as hi
+OK  Compare pressed again on the same clip                  audio 14.94 | Hindi, 14.9 seconds | यहूदी और गैर-यहूदी | after model heard 14.94s as hi
+OK  language switched: random clip and results gone         audio None |  |  | 
+    audio removed: True
+OK  random clip double-clicked in Marathi                   audio 29.22 | Marathi, 29.2 seconds | तथापि, रीगा शांतता | after model heard 29.22s as mr
+OK  audio removed while a clip was running                  audio None |  |  | 
+OK  Compare without audio: message, not stuck               audio None |  |  | 
+    buttons usable again: True True
+OK  own microphone recording                                audio 2.04 | Marathi, 2.0 seconds | (your own audio, s | after model heard 2.04s as mr
+OK  language switched: results gone                         audio 2.04 |  |  | 
+    own recording kept: True
+OK  own recording again, now as Gujarati                    audio 2.04 | Gujarati, 2.0 seconds | (your own audio, s | after model heard 2.04s as gu
+page errors: [] | PROBLEMS: 0
+
+OK  Compare without audio | buttons usable: True | message: Error × Record or upload something first, or click the random clip button.
+OK  random clip button hidden without notebook 1
+OK  model crashes in the middle | buttons usable: True | message: Error × Record or upload something first, or click the random clip button.

@@ -1,0 +1,171 @@
+{
+  "settings": {
+    "model": "openai/whisper-tiny",
+    "data": "<scratch>/data",
+    "out": "<scratch>/overfit2",
+    "langs": [
+      "hi",
+      "mr",
+      "gu"
+    ],
+    "hours": 0,
+    "lr": 0.001,
+    "batch": 3,
+    "accum": 1,
+    "epochs": 3,
+    "max_steps": 65,
+    "eval_steps": 65,
+    "patience": 4,
+    "optim": "adamw_torch",
+    "lora_r": 0,
+    "no_grad_ckpt": true,
+    "workers": 0,
+    "overfit": 3,
+    "hub": null,
+    "resume": true,
+    "time_limit_h": 10.5,
+    "seed": 42
+  },
+  "steps_done": 65,
+  "steps_planned": 65,
+  "resumed_from": "<scratch>\\overfit2\\checkpoint-40",
+  "train_clips": 3,
+  "clips_per_step": 3,
+  "processes": 1,
+  "seconds_per_step": 5.214,
+  "peak_gpu_memory_gb": null,
+  "hours_total": 0.045,
+  "validation": [
+    {
+      "epoch": 0,
+      "cer_gu": 102.77777777777777,
+      "cer_hi": 95.0,
+      "cer_mr": 100.89285714285714,
+      "loss": 1.9220601320266724,
+      "runtime": 4.1112,
+      "samples_per_second": 0.73,
+      "steps_per_second": 0.243,
+      "wer_avg": 103.14327485380117,
+      "wer_gu": 104.16666666666667,
+      "wer_hi": 100.0,
+      "wer_mr": 105.26315789473684,
+      "step": 0
+    },
+    {
+      "epoch": 40.0,
+      "cer_gu": 4.166666666666667,
+      "cer_hi": 2.0,
+      "cer_mr": 114.28571428571429,
+      "loss": 0.09838338941335678,
+      "runtime": 11.8417,
+      "samples_per_second": 0.253,
+      "steps_per_second": 0.084,
+      "wer_avg": 50.83542188805347,
+      "wer_gu": 16.666666666666668,
+      "wer_hi": 9.523809523809524,
+      "wer_mr": 126.3157894736842,
+      "step": 40
+    },
+    {
+      "loss": 0.0024372695479542017,
+      "wer_hi": 0.0,
+      "cer_hi": 0.0,
+      "wer_mr": 0.0,
+      "cer_mr": 0.0,
+      "wer_gu": 0.0,
+      "cer_gu": 0.0,
+      "wer_avg": 0.0,
+      "runtime": 11.2771,
+      "samples_per_second": 0.266,
+      "steps_per_second": 0.089,
+      "epoch": 65.0,
+      "step": 65
+    }
+  ],
+  "train_loss": [
+    [
+      4,
+      4.139334678649902
+    ],
+    [
+      8,
+      6.0614013671875
+    ],
+    [
+      12,
+      3.748457193374634
+    ],
+    [
+      16,
+      2.6910974979400635
+    ],
+    [
+      20,
+      1.967320442199707
+    ],
+    [
+      24,
+      1.6698122024536133
+    ],
+    [
+      28,
+      1.3100827932357788
+    ],
+    [
+      32,
+      0.7543982267379761
+    ],
+    [
+      36,
+      0.3338463306427002
+    ],
+    [
+      40,
+      0.14209580421447754
+    ],
+    [
+      44,
+      0.4759911298751831
+    ],
+    [
+      48,
+      0.3008643090724945
+    ],
+    [
+      52,
+      0.03606925532221794
+    ],
+    [
+      56,
+      0.0058591910637915134
+    ],
+    [
+      60,
+      0.0033473209477961063
+    ],
+    [
+      64,
+      0.0026453854516148567
+    ]
+  ],
+  "best": {
+    "step": 65,
+    "loss": 0.0024372695479542017,
+    "wer_hi": 0.0,
+    "cer_hi": 0.0,
+    "wer_mr": 0.0,
+    "cer_mr": 0.0,
+    "wer_gu": 0.0,
+    "cer_gu": 0.0,
+    "wer_avg": 0.0,
+    "runtime": 11.2771,
+    "samples_per_second": 0.266,
+    "steps_per_second": 0.089,
+    "epoch": 65.0
+  },
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "gpu": "none"
+}

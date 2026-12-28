@@ -1,0 +1,251 @@
+﻿FINE-TUNING WHISPER TURBO FOR HINDI, MARATHI AND GUJARATI
+Data, training and results
+
+1. SUMMARY
+
+I took OpenAI's Whisper large-v3-turbo ("Turbo"), a speech-to-text model, and
+trained it further on 120 hours of Hindi, Marathi and Gujarati speech. I then
+tested it on 3,333 recordings it had never heard.
+
+  - Average word error rate:       63.6%  ->  22.1%
+  - Average character error rate:  29.1%  ->  7.2%
+  - It has the lowest error of all five Whisper models I tested, on all six
+    tests.
+  - My fine-tuned Whisper Small comes close (23.6%) with less than a third
+    of the weights.
+  - Two paid Indian services, Sarvam and Gnani, are still more accurate
+    (section 7).
+
+
+2. TERMS USED
+
+WER (Word Error Rate)
+  How many word mistakes the model makes for every 100 words actually spoken.
+  A mistake is a wrong word, a missing word or an extra word. Lower is better.
+
+CER (Character Error Rate)
+  The same idea, counted in single letters and vowel signs instead of words.
+  It shows how close the wrong words were. Lower is better.
+
+  Example
+    Spoken:         मेरा नाम राहुल है
+    Model wrote:    मेरा नाम राहल है
+    One word of 4 is wrong, so WER is 25%.
+    Only one vowel sign of 17 characters is missing, so CER is about 6%.
+
+  WER can be above 100%. This happens when the model also writes extra words
+  that nobody said, so there are more mistakes than spoken words.
+
+Original model     The model as OpenAI released it, before my training.
+Fine-tuned model   The same model after I trained it further on the data below.
+Weights            The numbers inside a model that change as it learns. More
+                   weights mean a bigger model that needs more memory.
+Epoch              One full pass over all the training data.
+Read aloud         People reading written sentences.
+Natural speech     Mostly people talking freely or having a conversation.
+
+
+3. THE DATA
+
+Where I started
+  Both training datasets are published by AI4Bharat. I used only a part of
+  them. The full sizes below are the publisher's own figures.
+
+  IndicVoices   23,700 hours in 22 Indian languages (11,200 hours have text)
+  Kathbath       1,684 hours in 12 Indian languages
+
+What I trained on: 120 hours
+
+  Language     Kathbath   IndicVoices      Total       Clips
+  ----------------------------------------------------------
+  Hindi            20 h          20 h       40 h      22,976
+  Marathi          20 h          20 h       40 h      20,169
+  Gujarati         20 h          20 h       40 h      22,590
+  ----------------------------------------------------------
+  TOTAL            60 h          60 h      120 h      65,735
+
+  Each language got the same number of hours, so none was favoured.
+
+How the recordings were made
+  Kathbath      Paid speakers read sentences aloud on their phones, and other
+                people checked the recordings.
+  IndicVoices   People used a phone app to answer questions, hold conversations
+                and read sentences. Of the 60 hours I used, about 42 are
+                free speech, 11 are conversations and 7 are read aloud.
+
+How I chose the clips
+  - I removed clips that were shorter than 1 second, silent or without text,
+    clips whose text did not fit the audio, and clips with more text than
+    Whisper can write in one go.
+  - I limited how much any one speaker could add, to get many voices.
+  - I kept the test speakers and test sentences out of the training data.
+
+What I tested on: 3,333 clips, about 10 hours
+
+  FLEURS (Google)   2,433 clips   Read aloud. I never trained on this dataset.
+  IndicVoices         900 clips   Mostly natural speech, from speakers who are
+                                  not in the training data.
+
+  FLEURS does not say who is speaking, so for FLEURS I could only check that
+  the sentences were not in the training data.
+
+
+4. THE TRAINING
+
+  - The whole model was trained, not just a part of it.
+  - The model trained for 1.8 epochs: it went through the 120 hours about 1.8
+    times. My fine-tuned Small had 3.2 epochs on the same data.
+  - This took 8.6 hours on Kaggle's free GPUs (two NVIDIA T4).
+  - Turbo had fewer epochs because it is a much bigger model. One epoch took
+    about 4 hours, against about 1 hour for Small, and Kaggle stops a session
+    after 12 hours.
+  - A separate set of 600 clips was used to choose the best version of the
+    model. The test clips were not used for this.
+  - Errors on those 600 clips were still falling when the training ended, so
+    more training might improve it further.
+
+
+5. RESULTS: WHISPER TURBO BEFORE AND AFTER
+
+Word Error Rate (lower is better)
+
+  Language  Speech          Before    After   Fewer errors
+  --------------------------------------------------------
+  Hindi     read aloud       30.1%    18.2%            39%
+  Hindi     natural          34.8%    18.1%            48%
+  Marathi   read aloud       78.5%    25.6%            67%
+  Marathi   natural          85.9%    23.9%            72%
+  Gujarati  read aloud       71.1%    23.2%            67%
+  Gujarati  natural          81.1%    23.5%            71%
+  --------------------------------------------------------
+  AVERAGE                    63.6%    22.1%            65%
+
+Character Error Rate (lower is better)
+
+  Language  Speech          Before    After   Fewer errors
+  --------------------------------------------------------
+  Hindi     read aloud       10.9%     6.2%            43%
+  Hindi     natural          16.8%     7.5%            55%
+  Marathi   read aloud       22.8%     6.8%            70%
+  Marathi   natural          37.3%     7.9%            79%
+  Gujarati  read aloud       36.6%     6.2%            83%
+  Gujarati  natural          50.3%     8.5%            83%
+  --------------------------------------------------------
+  AVERAGE                    29.1%     7.2%            75%
+
+What this means
+  - Before: the original Turbo was usable for Hindi, with about 30 to 35 word
+    mistakes per 100 words. In Marathi and Gujarati it made 71 to 86.
+  - After: it makes about 18 word mistakes per 100 words in Hindi, and about 23
+    to 26 in Marathi and Gujarati.
+  - CER is now 6% to 9%. Many of the remaining wrong words are therefore nearly
+    right, often with just one vowel sign wrong.
+  - The improvement is far larger than chance could explain in all six tests
+    (95% confidence intervals).
+
+
+6. COMPARISON OF ALL FIVE WHISPER MODELS
+
+All models were tested on the same 3,333 clips with the same scoring rules.
+"Tuned" means fine-tuned by me.
+
+Size
+
+                            Small    Medium     Turbo  MY SMALL  MY TURBO
+                         original  original  original     tuned     tuned
+  -----------------------------------------------------------------------
+  Weights (millions)         242       764       809       242       809
+  Size in GB (32-bit)       0.97      3.06      3.24      0.97      3.24
+
+Word Error Rate (lower is better)
+
+                            Small    Medium     Turbo  MY SMALL  MY TURBO
+                         original  original  original     tuned     tuned
+  -----------------------------------------------------------------------
+  Hindi     read aloud      57.0%     39.4%     30.1%     19.3%     18.2%
+  Hindi     natural         74.3%     53.9%     34.8%     20.2%     18.1%
+  Marathi   read aloud     105.8%     94.6%     78.5%     27.1%     25.6%
+  Marathi   natural        110.3%     94.0%     85.9%     24.7%     23.9%
+  Gujarati  read aloud     106.9%    107.8%     71.1%     25.6%     23.2%
+  Gujarati  natural        106.7%    104.9%     81.1%     24.8%     23.5%
+  -----------------------------------------------------------------------
+  AVERAGE                   93.5%     82.4%     63.6%     23.6%     22.1%
+
+Character Error Rate (lower is better)
+
+                            Small    Medium     Turbo  MY SMALL  MY TURBO
+                         original  original  original     tuned     tuned
+  -----------------------------------------------------------------------
+  Hindi     read aloud      24.8%     15.1%     10.9%      7.0%      6.2%
+  Hindi     natural         44.5%     30.2%     16.8%      8.4%      7.5%
+  Marathi   read aloud      42.8%     44.9%     22.8%      7.6%      6.8%
+  Marathi   natural         58.3%     51.0%     37.3%      8.9%      7.9%
+  Gujarati  read aloud      90.3%     89.7%     36.6%      7.2%      6.2%
+  Gujarati  natural         90.3%     90.5%     50.3%      9.0%      8.5%
+  -----------------------------------------------------------------------
+  AVERAGE                   58.5%     53.6%     29.1%      8.0%      7.2%
+
+What this means
+  - My fine-tuned Turbo has the lowest error in every row of both tables.
+  - Training on the right data mattered more than size. My fine-tuned Small
+    beats the original Turbo in every test, although Turbo is 3 times bigger.
+  - With the same training data, the bigger model is still a little better:
+    Turbo makes 6% fewer word errors than Small on average. On Marathi natural
+    speech the difference is too small to be sure of.
+  - Turbo is the choice for the best accuracy. Small is the choice for a small
+    computer or for low memory.
+
+
+7. COMPARISON WITH TWO PAID INDIAN SPEECH SERVICES
+
+Sarvam and Gnani are Indian companies that sell speech-to-text as an online
+service. I tested their newest models (Sarvam Saaras v4 and Gnani Prisma v3.0)
+on 1,711 of my 3,333 test clips, with the same scoring rules. The table shows
+all models on exactly these 1,711 clips, so the Whisper numbers differ slightly
+from section 6.
+
+Each cell shows WER / CER in percent (lower is better)
+
+                           Small       Medium        Turbo           MY           MY        Gnani       Sarvam
+                        original     original     original        SMALL        TURBO
+  ------------------------------------------------------------------------------------------------------------
+  Hindi     read     57.1 / 24.2  39.4 / 15.0  30.4 / 10.7   19.5 / 7.1   18.4 / 6.3   11.1 / 4.5    8.2 / 2.9
+  Hindi     natural  74.3 / 44.5  53.9 / 30.2  34.8 / 16.8   20.2 / 8.4   18.1 / 7.5   13.5 / 5.4   11.2 / 4.3
+  Marathi   read    104.4 / 42.9  93.0 / 43.9  76.7 / 22.3   25.9 / 7.2   24.6 / 6.4   17.6 / 5.2   12.5 / 3.0
+  Marathi   natural 110.3 / 58.3  94.0 / 51.0  85.9 / 37.3   24.7 / 8.9   23.9 / 7.9   15.4 / 5.1   12.3 / 3.9
+  Gujarati  read    107.3 / 90.4 106.5 / 89.1  70.9 / 37.4   26.2 / 7.2   23.8 / 6.4   17.8 / 5.3   12.6 / 3.0
+  Gujarati  natural 106.7 / 90.3 104.9 / 90.5  81.1 / 50.3   24.8 / 9.0   23.5 / 8.5   17.4 / 5.9   16.1 / 5.2
+  ------------------------------------------------------------------------------------------------------------
+  AVERAGE            93.4 / 58.4  81.9 / 53.3  63.3 / 29.1   23.5 / 8.0   22.0 / 7.2   15.5 / 5.2   12.2 / 3.7
+
+What this means
+  - Sarvam and Gnani are more accurate than my fine-tuned Turbo on all six
+    tests. The differences are larger than chance could explain (95% confidence
+    intervals).
+  - My training closed most of the gap. The average WER of Turbo fell from 63.3%
+    to 22.0%. Gnani has 15.5% and Sarvam has 12.2%.
+  - My models can run offline, with no fee per hour of audio.
+
+About this test
+  - Clips: all 900 natural speech clips and 811 read-aloud clips, in a fixed
+    random order. 811 is where my Sarvam credit ended.
+  - Each service used the output setting that scored better on separate practice
+    clips.
+  - The test data is public, so I cannot rule out that a service trained on it.
+
+
+8. KNOWN LIMITS
+
+  - The model can write a few words that nobody said when there is only silence
+    or background noise.
+  - Very short or unclear recordings can still come out wrong. In one of the
+    3,333 test clips it added a long run of words that nobody said.
+  - It writes no punctuation, because the training text had very little.
+
+
+SOURCES
+  IndicVoices   https://huggingface.co/datasets/ai4bharat/IndicVoices
+  Kathbath      https://huggingface.co/datasets/ai4bharat/Kathbath
+  FLEURS        https://huggingface.co/datasets/google/fleurs
+  Sarvam        https://docs.sarvam.ai
+  Gnani         https://docs.gnani.ai

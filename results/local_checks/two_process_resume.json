@@ -1,0 +1,121 @@
+{
+  "settings": {
+    "model": "openai/whisper-tiny",
+    "data": "<scratch>/data",
+    "out": "<scratch>/ddp",
+    "langs": [
+      "hi"
+    ],
+    "hours": 0,
+    "lr": 0.0001,
+    "batch": 1,
+    "accum": 1,
+    "epochs": 3,
+    "max_steps": 8,
+    "eval_steps": 8,
+    "patience": 4,
+    "optim": "adamw_torch",
+    "lora_r": 0,
+    "no_grad_ckpt": true,
+    "workers": 0,
+    "overfit": 2,
+    "hub": null,
+    "resume": true,
+    "time_limit_h": 10.5,
+    "seed": 42
+  },
+  "steps_done": 8,
+  "steps_planned": 8,
+  "resumed_from": "<scratch>\\ddp\\checkpoint-5",
+  "train_clips": 2,
+  "clips_per_step": 2,
+  "processes": 2,
+  "seconds_per_step": 3.562,
+  "peak_gpu_memory_gb": null,
+  "hours_total": 0.012,
+  "validation": [
+    {
+      "epoch": 0,
+      "cer_hi": 577.560975609756,
+      "loss": 2.0078978538513184,
+      "runtime": 12.5917,
+      "samples_per_second": 0.159,
+      "steps_per_second": 0.079,
+      "wer_avg": 578.5714285714286,
+      "wer_hi": 578.5714285714286,
+      "step": 0
+    },
+    {
+      "epoch": 5.0,
+      "cer_hi": 264.8780487804878,
+      "loss": 1.0178393125534058,
+      "runtime": 17.0535,
+      "samples_per_second": 0.117,
+      "steps_per_second": 0.059,
+      "wer_avg": 100.0,
+      "wer_hi": 100.0,
+      "step": 5
+    },
+    {
+      "loss": 0.47109001874923706,
+      "wer_hi": 57.142857142857146,
+      "cer_hi": 32.68292682926829,
+      "wer_avg": 57.142857142857146,
+      "runtime": 7.0096,
+      "samples_per_second": 0.285,
+      "steps_per_second": 0.143,
+      "epoch": 8.0,
+      "step": 8
+    }
+  ],
+  "train_loss": [
+    [
+      1,
+      2.0078978538513184
+    ],
+    [
+      2,
+      2.0078978538513184
+    ],
+    [
+      3,
+      2.8288683891296387
+    ],
+    [
+      4,
+      2.204312324523926
+    ],
+    [
+      5,
+      1.510643720626831
+    ],
+    [
+      6,
+      1.0178393125534058
+    ],
+    [
+      7,
+      0.723620593547821
+    ],
+    [
+      8,
+      0.5529848337173462
+    ]
+  ],
+  "best": {
+    "step": 8,
+    "loss": 0.47109001874923706,
+    "wer_hi": 57.142857142857146,
+    "cer_hi": 32.68292682926829,
+    "wer_avg": 57.142857142857146,
+    "runtime": 7.0096,
+    "samples_per_second": 0.285,
+    "steps_per_second": 0.143,
+    "epoch": 8.0
+  },
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "gpu": "none"
+}

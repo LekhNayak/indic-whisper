@@ -1,0 +1,26 @@
+How often each check wrongly flags a real sentence, and how often it catches a repeated one
+hi 868 | wrongly flagged: {'2 words': '219', '3 words': '67', '4 words': '28', '5 words': '16'} size>3.5: 0 | sentence said twice, caught: 4 words 100% size>3.5 51%
+     e.g. कोई सुनामी की चेतावनी जारी नहीं की गई है और जकार्ता भूभौतिकी एजेंसी के अनुसार कोई सुनामी की चेतावनी जारी भी नहीं की जाएगी क्योंकि भूकंप छः प
+     e.g. ये सिद्धांत देखते हैं कि कुछ लोगों के बारे में ऐसी कौन सी बातें हैं जो उन्हें वही चीज़ें करने के लिए कहती हैं जो वे चाहते हैं और उनके माहौल 
+     e.g. ये सिद्धांत देखते हैं कि कुछ लोगों के बारे में ऐसी कौन सी बातें हैं जो उन्हें वही चीज़ें करने के लिए कहती हैं जो वे चाहते हैं और उनके माहौल 
+mr 1515 | wrongly flagged: {'2 words': '155', '3 words': '38', '4 words': '13', '5 words': '0'} size>3.5: 0 | sentence said twice, caught: 4 words 100% size>3.5 65%
+     e.g. त्सुनामीची कोणतीही चेतावणी देण्यात आली नाही आणि जकार्ता भूभौतिकीशास्त्र एजंसीच्या मते त्सुनामीची कोणतीही चेतावणी देण्यात येणार नाही कारण भूक
+     e.g. आरमारांचे पारंपरिक काम असते त्यांच्या देशातील लोक आणि वस्तुमालाची वाहतूक करण्याची क्षमता टिकवणे त्याचवेळी आपल्या शत्रूचे लोक आणि वस्तुमालाची
+     e.g. त्सुनामीची कोणतीही चेतावणी देण्यात आली नाही आणि जकार्ता भूभौतिकीशास्त्र एजंसीच्या मते त्सुनामीची कोणतीही चेतावणी देण्यात येणार नाही कारण भूक
+gu 1450 | wrongly flagged: {'2 words': '195', '3 words': '39', '4 words': '18', '5 words': '3'} size>3.5: 0 | sentence said twice, caught: 4 words 100% size>3.5 58%
+     e.g. વૈભવનું કેન્દ્ર બનવાની તેની ખ્યાતિ લગભગ ઇ સ પૂર્વે ચાર સો માં શરૂ થઈ અને લગભગ ઇ સ પૂર્વે એક હજાર એક સો સુધી ચાલી હતી
+     e.g. લાયટને મુખ્ય મંત્રી સાથે મિટિંગ દરમ્યાન કન્ઝર્વેટિવ પાર્ટીના પર્યાવરણ બિલમાં ફેરફાર કરવા પૂછ્યું હતું જેમાં કન્ઝર્વેટિવ પાર્ટીના પર્યાવરણ બિ
+     e.g. જેવી રીતે ચન્દ્ર પૃથ્વી પરથી બળ ખેંચે છે જેના પરિણામે ભરતી આવે છે તે જ રીતે આકાશગંગા ધન તારામંડળ પરથી બળ ખેંચે છે
+Unique real sentences wrongly flagged | loops caught (share of sentences whose looped version is flagged), check = same N words in a row appear twice, or size > 3.5
+hi N=5 flagged 14 of 715 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+hi N=6 flagged 1 of 715 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+hi N=7 flagged 1 of 715 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+hi N=8 flagged 0 of 715 | {'twice': '100%', 'one and a half': '90%', 'last 3 words x4': '100%', 'last word x8': '1%'}
+mr N=5 flagged 0 of 849 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+mr N=6 flagged 0 of 849 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+mr N=7 flagged 0 of 849 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+mr N=8 flagged 0 of 849 | {'twice': '100%', 'one and a half': '87%', 'last 3 words x4': '100%', 'last word x8': '2%'}
+gu N=5 flagged 1 of 799 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+gu N=6 flagged 0 of 799 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+gu N=7 flagged 0 of 799 | {'twice': '100%', 'one and a half': '100%', 'last 3 words x4': '100%', 'last word x8': '100%'}
+gu N=8 flagged 0 of 799 | {'twice': '100%', 'one and a half': '88%', 'last 3 words x4': '100%', 'last word x8': '1%'}

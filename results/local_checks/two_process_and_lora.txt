@@ -1,0 +1,31 @@
+== stop run
+2 training clips, 2 validation clips, 8 steps, 2 process(es)
+ 50%|█████     | 4/8 [00:26<00:20,  5.02s/it]{'eval_loss': '2.008', 'eval_wer_hi': '578.6', 'eval_cer_hi': '577.6', 'eval_wer_avg': '578.6', 'eval_runtime': '12.59', 'eval_samples_per_second': '0.159', 'eval_steps_per_se
+Time limit reached: saving and stopping cleanly.
+100%|██████████| 1/1 [00:00<00:00, 176.98it/s][A{'eval_loss': '1.018', 'eval_wer_hi': '100', 'eval_cer_hi': '264.9', 'eval_wer_avg': '100', 'eval_runtime': '17.05', 'eval_samples_per_second': '0.117', 'eval_st
+  "steps_done": 5,
+BUG CHECK FAILED: loss on 2 clips is still 1.511. Do not start real training.
+best
+checkpoint-5
+summary.json
+STOPDONE
+== resume run
+2 training clips, 2 validation clips, 8 steps, 2 process(es)
+100%|██████████| 1/1 [00:00<00:00, 90.87it/s][A{'eval_loss': '0.4711', 'eval_wer_hi': '57.14', 'eval_cer_hi': '32.68', 'eval_wer_avg': '57.14', 'eval_runtime': '7.01', 'eval_samples_per_second': '0.285', 'eval
+  "steps_done": 8,
+BUG CHECK FAILED: loss on 2 clips is still 0.553. Do not start real training.
+{'steps_done': 8, 'processes': 2, 'clips_per_step': 2, 'resumed_from': '<scratch>\\ddp\\checkpoint-5', 'train_loss': [[1, 2.0078978538513184], [2, 2.0078978538513184], [3, 2.8288683891296387], [4, 2.204312324523926], [5, 1.510643720626831], [6, 1.0178393125534058], [7, 0.723620593547821], [8, 0.5529848337173462]]}
+== lora
+2 training clips, 2 validation clips, 4 steps, 1 process(es)
+100%|██████████| 4/4 [00:50<00:00, 10.43s/it]{'eval_loss': '2.007', 'eval_wer_hi': '578.6', 'eval_cer_hi': '577.6', 'eval_wer_avg': '578.6', 'eval_runtime': '19.23', 'eval_samples_per_second': '0.104', 'eval_st
+{'eval_loss': '4.944', 'eval_wer_hi': '100', 'eval_cer_hi': '100', 'eval_wer_avg': '100', 'eval_runtime': '18.35', 'eval_samples_per_second': '0.109', 'eval_steps_per_second': '0.054', 'epoch': '4'}
+  "steps_done": 4,
+BUG CHECK FAILED: loss on 2 clips is still 8.135. Do not start real training.
+config.json
+generation_config.json
+metrics.json
+model.safetensors
+preprocessor_config.json
+tokenizer.json
+tokenizer_config.json
+ALLDONE

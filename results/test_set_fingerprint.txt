@@ -1,0 +1,13 @@
+Fingerprint of each fixed set (IDs, text and audio). These must never change between rounds.
+hi test_fleurs 418 6acc5c05b998b988
+hi test_indicvoices 300 f17a5f61996fe71a
+hi val 200 ccbaa4898508d97d
+hi sentences shared between test and validation: 0
+mr test_fleurs 1015 5e0075c186007b50
+mr test_indicvoices 300 8beefaa8dd626560
+mr val 200 77d6db413d80b9af
+mr sentences shared between test and validation: 0
+gu test_fleurs 1000 4cab9a0c1fffe80b
+gu test_indicvoices 300 2b3335249f8fd2d9
+gu val 200 1cb83947df2fa925
+gu sentences shared between test and validation: 0

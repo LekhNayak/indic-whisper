@@ -1,0 +1,27 @@
+gnani_verbatim: 900 clips, 1.94 hours
+600 clips done
+700 clips done
+800 clips done
+900 clips done
+1000 clips done
+1100 clips done
+1200 clips done
+1300 clips done
+1400 clips done
+test_indicvoices hi: 300 clips, WER 13.5, CER 5.4
+test_indicvoices mr: 300 clips, WER 15.4, CER 5.1
+test_indicvoices gu: 300 clips, WER 17.4, CER 5.9
+answered 900 of 900; problems: 0
+gnani_verbatim: 999 clips, 3.35 hours
+1500 clips done
+1600 clips done
+1700 clips done
+1800 clips done
+test_fleurs hi: 333 clips, WER 11.2, CER 4.4
+test_fleurs mr: 333 clips, WER 18.5, CER 5.5
+test_fleurs gu: 333 clips, WER 18.1, CER 5.3
+answered 999 of 999; problems: 0
+gnani_verbatim: 334 clips, 1.07 hours
+1900 clips done
+test_fleurs hi: 334 clips, WER 11.2, CER 4.4
+answered 334 of 334; problems: 0

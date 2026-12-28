@@ -1,0 +1,6 @@
+Whisper Small on five training clips where plain decoding got stuck
+hi_2.flac CER without retry 122%, with retry 31%
+hi_4.flac CER without retry 473%, with retry 24%
+mr_3.flac CER without retry 470%, with retry 96% (86 s)
+mr_5.flac CER without retry 400%, with retry 39% (93 s)
+gu_3.flac CER without retry 465%, with retry 88% (40 s)

@@ -1,0 +1,25 @@
+CPU load before test:
+"12/26/2026 18:30:29.256","28.733605"
+[start] free virtual memory 2.26 GB
+[after imports] free virtual memory 1.28 GB
+[before 1 layer(s)] free virtual memory 1.27 GB
+  1 layer(s): median 1.32 s, runs [1.32, 1.37, 1.31]
+[before 2 layer(s)] free virtual memory 0.89 GB
+  2 layer(s): median 2.43 s, runs [2.39, 2.43, 2.6]
+[before 3 layer(s)] free virtual memory 0.71 GB
+  3 layer(s): median 4.04 s, runs [3.57, 4.04, 4.2]
+{
+  "torch": "2.7.0+cu118",
+  "threads": 4,
+  "plugged_in": false,
+  "small_params_millions": 241.7,
+  "train_memory_gb_weights_grads_adam_fp32": 3.6,
+  "measured_seconds_per_step": {
+    "1": 1.318,
+    "2": 2.432,
+    "3": 4.035
+  },
+  "linear_fit_r": 0.9947,
+  "projected_seconds_per_clip_small": 16.2,
+  "projected_hours_per_1000_clips": 4.5
+}
