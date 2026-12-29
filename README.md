@@ -68,6 +68,8 @@ Both services are still clearly more accurate than the fine-tuned models. [Full 
 | [indic-whisper-small](https://huggingface.co/LekhNayak/indic-whisper-small) | Whisper Small | 93.5% | 23.6% |
 | [indic-whisper-turbo](https://huggingface.co/LekhNayak/indic-whisper-turbo) | Whisper Large v3 Turbo | 63.6% | 22.1% |
 
+**Hindi, Marathi and Gujarati only.** English speech comes out in Devanagari script. Other languages are untested.
+
 To use one in your own code, install `transformers` and `torch`, and [FFmpeg](https://ffmpeg.org) to read audio files:
 
 ```python
@@ -156,6 +158,7 @@ The Sarvam and Gnani scripts need API keys: copy `.env.example` to `.env` and fi
 
 ## Good to know
 
+- The fine-tuned models no longer work for English. On 100 English clips from FLEURS, word error rate rose from 6.3% with the original Small to 99.3% with the fine-tuned one.
 - Background noise for training is generated, not recorded.
 - The training data has little punctuation, so the fine-tuned model may write less of it than the original.
 - Given silence or noise, the fine-tuned models still invent a few words, like the originals. The PC demo removes silence first; the Kaggle demo does not.
